@@ -1,5 +1,5 @@
 # Qt GTK theme integration
-set -Ux QT_QPA_PLATFORMTHEME qt6ct
+set -Ux QT_QPA_PLATFORMTHEME kvantum
 
 # Auto-start Hyprland on tty1 boot (no display manager)
 if test -z "$WAYLAND_DISPLAY" -a "$XDG_VTNR" = "1"

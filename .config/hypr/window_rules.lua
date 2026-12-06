@@ -1,5 +1,20 @@
 -- Window rules module for Hyprland Lua config
 
+-- Floating-first: every new window opens floating
+hl.window_rule({
+    name  = "float-all-windows",
+    match = { class = ".*" },
+    float = true,
+})
+
+-- Floating-first: raise every newly opened window to the top
+hl.on("window.open", function(window)
+    if window == nil then
+        return
+    end
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = window }))
+end)
+
 -- VSCodium transparency (background only)
 hl.window_rule({
     match = { class = "codium" },

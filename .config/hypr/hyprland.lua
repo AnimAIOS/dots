@@ -5,39 +5,44 @@
 hl.on("hyprland.start", function()
     hl.exec_cmd("vibepanel")
     hl.exec_cmd("hyprshell run")
---    hl.exec_cmd("hypridle") --systemd managed
+    hl.exec_cmd("hypridle") --systemd managed
 --    hl.exec_cmd("crystal-dock") -- systemd managed
---    hl.exec_cmd("qbittorrent-nox") -- systemd managed
---    hl.exec_cmd("omp stats") --banned until it'll be patched to not open browser
+    hl.exec_cmd("qbittorrent")
     hl.exec_cmd("openrgb --startminimized")
 --    hl.exec_cmd("easyeffects -w --service-mode")
+	hl.exec_cmd('hiddify')
+	hl.exec_cmd('hyprshell')
+	hl.exec_cmd('foot -s')
 end)
 
 -- ── Environment ──────────────────────────────────────────────
 hl.env("XCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "oreo_spark_blue_cursors")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("QT_QPA_PLATFORMTHEME", "kvantum")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-hl.env("GTK_THEME", "adw-gtk3-dark")
+hl.env("GTK_THEME", "Sweet:dark")
 
 hl.config({
     general = {
-        gaps_in  = 3,
-        gaps_out = 6,
+        gaps_in  = 8,
+        gaps_out = 12,
 
-        border_size = 1,
+        border_size = 2,
 
         col = {
             active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
             inactive_border = "rgba(595959aa)",
         },
 
-        layout = "scrolling",
+        layout = "dwindle",
 
         extend_border_grab_area = true,
         hover_icon_on_border   = true,
+
+        -- Floating-first spacing: keep floating windows apart from edges
+        float_gaps = 10,
 
         -- HyprMod GUI settings (from hyprland-gui.conf)
         allow_tearing = true,
@@ -52,7 +57,7 @@ hl.config({
 -- ── Decoration: Blur + Rounding + Shadows + Opacity ──────────
 hl.config({
     decoration = {
-        rounding       = 8,
+        rounding       = 12,
         rounding_power = 2,
 
         active_opacity   = 1.0,
@@ -66,6 +71,15 @@ hl.config({
             offset       = { 0, 0 },
             scale        = 1.0,
             sharp        = false,
+        },
+
+        -- Soft accent glow for the floating vibe
+        glow = {
+            enabled         = true,
+            range           = 12,
+            render_power    = 3,
+            color           = "rgba(33ccffee)",
+            color_inactive  = "rgba(00000000)",
         },
 
         blur = {
@@ -118,20 +132,8 @@ hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 6, bezier =
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- ── Layouts ──────────────────────────────────────────────────
-hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
-        column_width             = 0.5,
-        focus_fit_method         = 1,
-        follow_focus             = true,
-        follow_min_visible       = 0.4,
-        explicit_column_widths   = "0.333, 0.5, 0.667, 1.0",
-        wrap_focus               = true,
-        wrap_swapcol             = true,
-        direction                = "right",
-    },
-})
-
+-- Floating-first setup: dwindle is only a fallback for the rare
+-- window you toggle back to tiled (Alt+V).
 hl.config({
     dwindle = {
         force_split          = 0,
@@ -169,6 +171,10 @@ hl.config({
         mouse_move_focuses_monitor = true,
         animate_manual_resizes    = true,
         animate_mouse_windowdragging = true,
+
+        -- Keep freshly opened floating windows on-screen
+        new_float_force_onscreen  = true,
+        float_force_onscreen      = true,
     },
 })
 
@@ -223,4 +229,6 @@ hl.workspace_rule({ workspace = "f[1]s[false]",    gaps_out = 0, gaps_in = 0 })
 -- ── Load modules ─────────────────────────────────────────────
 require("keybinds")
 require("window_rules")
+require("window_geometry")
+require("raise_on_focus")
 require("layer_rules")
